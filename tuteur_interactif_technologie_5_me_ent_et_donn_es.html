@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Techno 5ème - Système d'information & ENT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Police Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles personnalisés doux pour une expérience fluide */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Scrollbar discrète */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- EN-TÊTE PRINCIPAL -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Titre & Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20 shrink-0">
+                        <i data-lucide="compass" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-brand-100 text-brand-700">Technologie • 5ème</span>
+                            <span class="text-xs font-medium text-slate-500 hidden sm:inline">OST1h • T2 Usages du numérique</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                            Tuteur Méthodologique : Système d'information & ENT
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Barre de progression & Boutons d'action -->
+                <div class="flex items-center gap-3 sm:gap-4 justify-between md:justify-end">
+                    <!-- Progression des brouillons -->
+                    <div class="flex items-center gap-2.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <div class="text-right">
+                            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Brouillons rédigés</div>
+                            <div class="text-xs font-bold text-slate-800"><span id="progress-count">0</span> / 18 étapes</div>
+                        </div>
+                        <div class="w-20 sm:w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton Boîte à Outils / Mémo Visuel -->
+                    <button onclick="openToolboxModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold text-sm transition shadow-sm cursor-pointer">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+                        <span>Mémo Visuel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANDEAU RÈGLE DU TUTEUR -->
+    <div class="bg-indigo-900 text-indigo-50 px-4 py-2 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shield-question" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                <span><strong>Mode Coach activé :</strong> Cet outil ne donne jamais les réponses toutes faites. Il t'aide à décoder les consignes et à vérifier ton brouillon avant de recopier sur ta fiche !</span>
+            </div>
+            <button onclick="openStoryModal()" class="underline hover:text-white font-medium text-indigo-200 cursor-pointer shrink-0">
+                Relire l'histoire de Thomas (Page 1)
+            </button>
+        </div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- NAVIGATION PAR NIVEAUX DE BLOOM -->
+        <nav aria-label="Niveaux de Bloom" class="flex items-center gap-2 overflow-x-auto pb-2 mb-6">
+            <button onclick="filterLevel('all')" id="tab-all" class="level-tab active px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <i data-lucide="layers" class="w-4 h-4"></i>
+                Toutes (18)
+            </button>
+            <button onclick="filterLevel(1)" id="tab-1" class="level-tab px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                Niv. 1 : Connaissance (Q1-Q5)
+            </button>
+            <button onclick="filterLevel(2)" id="tab-2" class="level-tab px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                Niv. 2 : Compréhension (Q6-Q9)
+            </button>
+            <button onclick="filterLevel(3)" id="tab-3" class="level-tab px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                Niv. 3 : Application (Q10-Q14)
+            </button>
+            <button onclick="filterLevel(4)" id="tab-4" class="level-tab px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                Niv. 4 : Analyse (Q15-Q17)
+            </button>
+            <button onclick="filterLevel(5)" id="tab-5" class="level-tab px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition flex items-center gap-2 border cursor-pointer">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                3. Synthèse (Bilan)
+            </button>
+        </nav>
+
+        <!-- GRILLE DES QUESTIONS + ESPACE DE GUIDAGE INTERACTIF -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- COLONNE GAUCHE : LISTE DES QUESTIONS (5 colonnes sur desktop) -->
+            <section class="lg:col-span-5 space-y-3" id="questions-list-container">
+                <!-- Généré dynamiquement par JS -->
+            </section>
+
+            <!-- COLONNE DROITE : ESPACE DE GUIDAGE SOCRATIQUE (7 colonnes sur desktop) -->
+            <section class="lg:col-span-7 lg:sticky lg:top-24" id="guidance-panel">
+                <!-- Généré dynamiquement par JS -->
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>Support pédagogique interactif • Fiche d'activité Technologie 5ème (ENT & Cybersécurité)</p>
+            <button onclick="confirmResetDrafts()" class="text-slate-400 hover:text-rose-600 underline transition cursor-pointer">
+                Effacer tous mes brouillons locaux
+            </button>
+        </div>
+    </footer>
+
+    <!-- MODALE : BOÎTE À OUTILS / MÉMO VISUEL -->
+    <div id="toolbox-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <!-- Header Modale -->
+            <div class="px-6 py-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Boîte à Outils & Mémo Visuel</h2>
+                        <p class="text-xs text-slate-600">Rappels de cours illustrés pour t'aider à raisonner par toi-même</p>
+                    </div>
+                </div>
+                <button onclick="closeToolboxModal()" class="p-2 rounded-xl text-slate-500 hover:bg-amber-200/50 hover:text-slate-800 transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Onglets Mémo -->
+            <div class="px-6 pt-3 bg-slate-50 border-b border-slate-200 flex gap-2 overflow-x-auto">
+                <button onclick="switchMemoTab('ext')" id="memo-btn-ext" class="memo-tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-brand-600 text-brand-700 bg-white cursor-pointer">
+                    1. Extension & Format
+                </button>
+                <button onclick="switchMemoTab('rights')" id="memo-btn-rights" class="memo-tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
+                    2. Clés des Droits d'accès
+                </button>
+                <button onclick="switchMemoTab('tree')" id="memo-btn-tree" class="memo-tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
+                    3. Arborescence (Boîtes)
+                </button>
+                <button onclick="switchMemoTab('cyber')" id="memo-btn-cyber" class="memo-tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
+                    4. Cybersécurité & Mots de passe
+                </button>
+                <button onclick="switchMemoTab('ip')" id="memo-btn-ip" class="memo-tab-btn px-3.5 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-slate-900 cursor-pointer">
+                    5. Propriété Intellectuelle
+                </button>
+            </div>
+
+            <!-- Contenu Mémo -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1" id="memo-content-area">
+                <!-- Rempli par JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE : SITUATION DÉCLENCHANTE (PAGE 1) -->
+    <div id="story-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+            <div class="px-6 py-4 bg-brand-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-300"></i>
+                    <h2 class="text-lg font-bold">1. Situation déclenchante : L'incident de Thomas</h2>
+                </div>
+                <button onclick="closeStoryModal()" class="p-1.5 rounded-lg hover:bg-brand-700 text-white transition cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <p class="font-semibold text-amber-900 mb-1">Le récit de la fiche (Page 1) :</p>
+                    <p>« Au collège, lors d'un travail de groupe en Technologie, Thomas souhaite partager une vidéo (<code class="bg-white px-1.5 py-0.5 rounded border text-xs">Projet Tech - Vidéo.mp4</code>) et des documents d'infographie (<code class="bg-white px-1.5 py-0.5 rounded border text-xs">Logo-Infographie.ai</code>) avec ses camarades. Il dépose les fichiers sur le réseau du collège. »</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                        <div class="font-bold text-rose-800 text-xs uppercase mb-1">Problème 1</div>
+                        <p class="text-xs text-rose-900">Un camarade a malencontreusement <strong>supprimé</strong> les fichiers sources.</p>
+                    </div>
+                    <div class="bg-orange-50 border border-orange-200 rounded-xl p-3">
+                        <div class="font-bold text-orange-800 text-xs uppercase mb-1">Problème 2</div>
+                        <p class="text-xs text-orange-900">Un fichier porte un nom incompréhensible avec une <strong>extension modifiée</strong> (<code class="bg-white px-1 rounded">.txt</code> au lieu de <code class="bg-white px-1 rounded">.mp4</code>).</p>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
+                        <div class="font-bold text-purple-800 text-xs uppercase mb-1">Problème 3</div>
+                        <p class="text-xs text-purple-900">Une <strong>alerte de sécurité</strong> signale une tentative d'accès non autorisé aux données personnelles.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-100 rounded-xl p-4 border border-slate-200">
+                    <p class="font-bold text-slate-800 mb-1">Problématique de la séance :</p>
+                    <p class="italic text-slate-700">« Comment ton collège range, protège et partage tes fichiers, et qui a le droit de les voir ? »</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE DE CONFIRMATION PERSONNALISÉE (REMPLACE CONFIRM()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">Effacer tes brouillons ?</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-5">
+                Es-tu sûr de vouloir supprimer toutes tes notes enregistrées sur cet appareil ? Cette action est irréversible.
+            </p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+                    Annuler
+                </button>
+                <button onclick="executeResetDrafts()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 cursor-pointer">
+                    Oui, tout effacer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIQUE PÉDAGOGIQUE -->
+    <script>
+        // =========================================================================
+        // BASE DE DONNÉES PÉDAGOGIQUE DES 17 QUESTIONS + SYNTHÈSE (SANS RÉPONSES)
+        // =========================================================================
+        const QUESTIONS_DATA = [
+            // --- NIVEAU 1 : CONNAISSANCE ---
+            {
+                id: "q1",
+                number: "Question 1",
+                typeBadge: "QCU (1 seul choix)",
+                level: 1,
+                levelName: "Niveau 1 : Connaissance",
+                levelColor: "emerald",
+                statement: "Qu'est-ce qu'une extension de fichier (comme .mp4, .pdf ou .jpg) ?",
+                options: [
+                    "A. La taille exacte du fichier en octets.",
+                    "B. Un code qui indique le format du fichier et le logiciel pour l'ouvrir.",
+                    "C. Le mot de passe secret du fichier."
+                ],
+                whatItAsks: "On te demande la définition exacte des 3 ou 4 lettres placées tout à la fin du nom d'un fichier, juste après le point (ex. : mon_film.mp4).",
+                keywords: ["Extension", "Point", "Format", "Logiciel compatible"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Observe l'infographie en haut de la page 7 intitulée « IDENTIFICATION DU FICHIER : EXTENSION ET FORMAT »."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Quand tu doubles-cliques sur un fichier sur l'ordinateur, comment Windows ou l'ENT sait-il s'il doit lancer un lecteur vidéo, un traitement de texte ou une visionneuse d'images ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Ne confonds pas le rôle technique du fichier avec sa sécurité (mot de passe) ni avec son poids sur le disque dur (octets)."
+                    }
+                ],
+                placeholder: "Écris ici la lettre choisie (A, B ou C) et explique avec tes mots pourquoi...",
+                checklist: [
+                    "J'ai choisi une seule proposition (QCU).",
+                    "J'ai vérifié la définition dans l'encadré « L'extension du fichier » (page 7)."
+                ]
+            },
+            {
+                id: "q2",
+                number: "Question 2",
+                typeBadge: "QCM (Plusieurs choix)",
+                level: 1,
+                levelName: "Niveau 1 : Connaissance",
+                levelColor: "emerald",
+                statement: "Quels sont les droits d'accès généralement manipulables sur un fichier informatique ? (Plusieurs choix)",
+                options: [
+                    "A. Droit de lecture",
+                    "B. Droit d'écriture (modification)",
+                    "C. Droit de vol",
+                    "D. Droit d'exécution"
+                ],
+                whatItAsks: "Il s'agit de repérer les trois permissions informatiques officielles qui définissent ce qu'un utilisateur a le droit de faire avec un fichier.",
+                keywords: ["Lecture (Read)", "Écriture (Write)", "Exécution (Execute)"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Regarde la grande illustration sur la page 2 : « QUELS SONT LES DROITS D'ACCÈS À UN FICHIER INFORMATIQUE ? » (les 3 pastilles numérotées 1, 2 et 3)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Parmi les quatre propositions, l'une d'elles est un délit puni par la loi et non une fonctionnalité informatique : laquelle dois-tu éliminer ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Attention, c'est un QCM (« Plusieurs choix ») : ne coche pas une seule case, il y a bien 3 réponses valides à sélectionner sur ta fiche !"
+                    }
+                ],
+                placeholder: "Note les lettres des bonnes propositions (ex: A, ...) et rappelle ce que permet chaque droit...",
+                checklist: [
+                    "J'ai sélectionné plusieurs réponses (il y en a 3).",
+                    "J'ai bien éliminé la proposition farfelue."
+                ]
+            },
+            {
+                id: "q3",
+                number: "Question 3",
+                typeBadge: "Association",
+                level: 1,
+                levelName: "Niveau 1 : Connaissance",
+                levelColor: "emerald",
+                statement: "Associez chaque extension à son type de fichier correct : .odt / .png / .mp3",
+                options: [
+                    "Extensions à relier : .odt  |  .png  |  .mp3",
+                    "Types possibles : Image  |  Son / Audio  |  Texte"
+                ],
+                whatItAsks: "Tu dois relier chacune des trois extensions proposées à la famille de médias qu'elle représente (document écrit, visuel ou sonore).",
+                keywords: [".odt (OpenDocument Text)", ".png (Portable Network Graphics)", ".mp3 (Audio)"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Va voir le schéma « EXEMPLES D'EXTENSIONS ET FORMATS » sur la page 7 (les trois flèches colorées : verte, orange et violette)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Quel fichier utilises-tu sur LibreOffice Writer pour rédiger un exposé ? Et quel format écoutes-tu avec un casque audio ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Fais attention à ne pas croiser tes flèches entre le format d'image sans perte (.png) et le format de traitement de texte (.odt)."
+                    }
+                ],
+                placeholder: "Fais tes associations au brouillon :\n.odt -> ...\n.png -> ...\n.mp3 -> ...",
+                checklist: [
+                    "Chaque extension est associée à un type unique.",
+                    "J'ai vérifié mes associations avec le schéma de la page 7."
+                ]
+            },
+            {
+                id: "q4",
+                number: "Question 4",
+                typeBadge: "QCU (1 seul choix)",
+                level: 1,
+                levelName: "Niveau 1 : Connaissance",
+                levelColor: "emerald",
+                statement: "Où sont stockés en priorité les fichiers partagés au sein du collège de manière sécurisée ?",
+                options: [
+                    "A. Sur la clé USB personnelle d'un élève perdue dans la cour.",
+                    "B. Sur le serveur pédagogique de l'établissement via l'ENT.",
+                    "C. Sur le téléphone personnel d'un professeur."
+                ],
+                whatItAsks: "On te demande d'identifier l'équipement officiel et sécurisé mis à disposition par le collège pour stocker et partager les travaux scolaires.",
+                keywords: ["Serveur pédagogique", "ENT (Espace Numérique de Travail)", "Sécurité"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Lis la ligne « Support d'étude » en haut de la page 1 ainsi que la « Leçon » dans la bulle blanche en bas à droite de l'image de la page 1."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Si tu veux retrouver ton travail depuis n'importe quel ordinateur du collège ou depuis chez toi en toute sécurité, quel outil institutionnel utilises-tu ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Une clé USB peut être perdue, cassée ou infectée par un virus ; un téléphone personnel n'est pas un espace de stockage officiel de l'établissement."
+                    }
+                ],
+                placeholder: "Indique la lettre choisie (A, B ou C)...",
+                checklist: [
+                    "J'ai choisi l'unique solution institutionnelle et sécurisée.",
+                    "Je sais ce que signifie le sigle ENT (Espace Numérique de Travail)."
+                ]
+            },
+            {
+                id: "q5",
+                number: "Question 5",
+                typeBadge: "Vrai ou Faux",
+                level: 1,
+                levelName: "Niveau 1 : Connaissance",
+                levelColor: "emerald",
+                statement: "Vrai ou Faux : « Il est prudent de donner ses codes d'accès ENT à ses amis pour qu'ils puissent modifier nos devoirs à notre place. »",
+                whatItAsks: "Tu dois évaluer si cette affirmation respecte ou non les règles élémentaires de cybersécurité au collège.",
+                keywords: ["Identifiants personnels", "Confidentialité", "Responsabilité", "Partage sécurisé"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Repense à l'incident de Thomas (page 1) et aux règles de gestion des droits sur l'ENT (page 4)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Si tu donnes ton mot de passe à un camarade, que peut-il faire sur ton compte ? Et comment fait-on normalement sur l'ENT pour travailler à plusieurs sans donner son mot de passe ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Même avec ton meilleur ami, un identifiant et un mot de passe sont strictement personnels : tout ce qui est fait avec ton compte est sous ta responsabilité."
+                    }
+                ],
+                placeholder: "Écris Vrai ou Faux, et explique en une phrase comment partager un devoir proprement...",
+                checklist: [
+                    "J'ai clairement répondu Vrai ou Faux.",
+                    "J'ai compris qu'on partage un fichier via les droits de l'ENT, jamais en donnant son mot de passe."
+                ]
+            },
+
+            // --- NIVEAU 2 : COMPRÉHENSION ---
+            {
+                id: "q6",
+                number: "Question 6",
+                typeBadge: "Question ouverte",
+                level: 2,
+                levelName: "Niveau 2 : Compréhension",
+                levelColor: "sky",
+                statement: "Expliquez à quoi sert l'arborescence (les dossiers et sous-dossiers) dans un espace de stockage numérique.",
+                whatItAsks: "Tu dois expliquer avec tes propres mots l'utilité de créer des dossiers rangés les uns dans les autres (comme un arbre avec ses branches) plutôt que de tout laisser en vrac.",
+                keywords: ["Classer / Ranger", "Organiser", "Retrouver facilement", "Hiérarchie"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Jette un œil à la Question 12 (page 4) qui montre un exemple concret d'arborescence : Racine → Documents → ..."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Imagine ton sac de cours si tu jetais toutes tes feuilles de Français, Maths, Histoire et Technologie en vrac au fond du sac sans classeur ni pochette. Que se passerait-il ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Ne te contente pas de dire « ça sert à mettre des fichiers ». Explique le bénéfice pour l'utilisateur (gain de temps, classement par matière ou projet, éviter de perdre son travail)."
+                    }
+                ],
+                placeholder: "Rédige une phrase complète : « L'arborescence sert à... »",
+                checklist: [
+                    "J'ai utilisé un verbe d'action précis (classer, organiser, structurer...).",
+                    "J'ai expliqué pourquoi c'est utile (retrouver rapidement ses fichiers sans les mélanger)."
+                ]
+            },
+            {
+                id: "q7",
+                number: "Question 7",
+                typeBadge: "Question ouverte",
+                level: 2,
+                levelName: "Niveau 2 : Compréhension",
+                levelColor: "sky",
+                statement: "D'après la vidéo ou la fiche ressource académique (OST1h), pourquoi est-il dangereux de modifier manuellement l'extension d'un fichier (ex: renommer exposé.docx en exposé.exe) ?",
+                whatItAsks: "Tu dois expliquer deux conséquences : d'une part ce qui arrive au document lui-même si on change son extension au hasard, et d'autre part le risque lié à l'extension .exe.",
+                keywords: ["Fichier illisible / corrompu", "Logiciel incompatible", "Programme exécutable (.exe)", "Virus / Malware"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Regarde la case 2 de la BD en page 1 (« Nom incompréhensible et extension modifiée : .txt au lieu de .mp4 → fichiers corrompus ») et la case 3 de la page 2 (« Exécution : pour les logiciels et jeux »)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Si tu colles l'étiquette « Jus d'orange » sur une bouteille d'eau, est-ce que l'eau se transforme en jus d'orange ? Et que fait l'ordinateur quand il voit .exe à la fin d'un fichier ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Renommer .docx en .exe ne convertit pas le texte en jeu vidéo ! Cela trompe l'ordinateur qui va tenter de l'exécuter comme un programme (ce qui peut le rendre illisible ou masquer un virus)."
+                    }
+                ],
+                placeholder: "Explique ce qui se passe pour le fichier et pourquoi .exe est sensible...",
+                checklist: [
+                    "J'ai expliqué que l'ordinateur ne reconnaît plus le bon logiciel (fichier illisible/corrompu).",
+                    "J'ai précisé que .exe désigne un programme exécutable (risque de sécurité)."
+                ]
+            },
+            {
+                id: "q8",
+                number: "Question 8",
+                typeBadge: "Comparaison",
+                level: 2,
+                levelName: "Niveau 2 : Compréhension",
+                levelColor: "sky",
+                statement: "Définissez la différence entre un droit de « lecture » seule et un droit d'« écriture » sur un fichier partagé.",
+                whatItAsks: "Tu dois opposer clairement ce qu'un camarade peut faire dans le premier cas (Lecture seule) et ce qu'il peut faire en plus dans le second cas (Écriture).",
+                keywords: ["Consulter / Lire / Copier", "Sans modifier ni supprimer", "Modifier / Enregistrer / Effacer"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Lis l'infographie complète en bas de la page 3 : « LECTURE SEULE VS. ÉCRITURE : LES DROITS D'ACCÈS SUR UN FICHIER PARTAGÉ ! »."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Dans quel cas le fichier original est-il protégé contre les fausses manipulations ? Dans quel cas un camarade peut-il ajouter du texte ou effacer une phrase ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "N'oublie pas que le droit d'écriture inclut aussi le droit de lecture (pour modifier un texte, il faut bien pouvoir le lire !), mais il donne aussi le pouvoir de modifier et parfois d'effacer."
+                    }
+                ],
+                placeholder: "• Droit de lecture seule : ...\n• Droit d'écriture : ...",
+                checklist: [
+                    "J'ai précisé que la lecture seule permet de voir/copier SANS modifier.",
+                    "J'ai précisé que l'écriture permet de modifier et enregistrer des changements."
+                ]
+            },
+            {
+                id: "q9",
+                number: "Question 9",
+                typeBadge: "Comparaison",
+                level: 2,
+                levelName: "Niveau 2 : Compréhension",
+                levelColor: "sky",
+                statement: "Qu'appelle-t-on le « stockage en nuage » (Cloud) institutionnel par rapport à un stockage sur disque dur local ?",
+                whatItAsks: "Tu dois expliquer où sont physiquement enregistrés les fichiers dans les deux cas, et comment on y accède.",
+                keywords: ["Serveurs distants", "Réseau / Internet", "ENT", "Ordinateur local (disque dur)"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Regarde la bulle « Privilégier le Cloud sécurisé (ENT) » sur la page 1 et le bloc « Bon choix : ENT » sur la page 6."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Si tu enregistres un fichier sur le disque dur de l'ordinateur n°4 de la salle de Techno, peux-tu l'ouvrir depuis ta tablette à la maison ? Et s'il est sur le Cloud de l'ENT ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Le « nuage » (Cloud) n'est pas dans le ciel : ce sont de vrais serveurs sécurisés (ici gérés par l'Éducation Nationale) accessibles via Internet, contrairement au disque dur qui est à l'intérieur d'un seul ordinateur."
+                    }
+                ],
+                placeholder: "Compare les deux modes de stockage (lieu physique et accès)...",
+                checklist: [
+                    "J'ai expliqué que le stockage local est situé dans l'ordinateur lui-même (disque dur).",
+                    "J'ai expliqué que le Cloud institutionnel stocke les données sur des serveurs distants accessibles via Internet (ENT)."
+                ]
+            },
+
+            // --- NIVEAU 3 : APPLICATION ---
+            {
+                id: "q10",
+                number: "Question 10",
+                typeBadge: "Mise en pratique",
+                level: 3,
+                levelName: "Niveau 3 : Application",
+                levelColor: "amber",
+                statement: "Vous devez enregistrer un fichier de synthèse sur les objets techniques. Proposez un nom de fichier rigoureux respectant les bonnes pratiques (sans espace, clair, avec extension).",
+                whatItAsks: "Tu dois inventer un nom de fichier informatique propre et professionnel pour une synthèse sur les objets techniques.",
+                keywords: ["Pas d'espaces (utiliser _ ou -)", "Pas d'accents/caractères spéciaux", "Titre clair", "Extension (.odt, .docx ou .pdf)"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Regarde l'exemple de nom propre donné à la fin de la Question 12 (page 4) : « Fichier_final.odt », et compare avec le mauvais exemple de Thomas page 1 (« Nom..Incompréhensible.@#&%.txt »)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Par quel caractère remplace-t-on les espaces en informatique pour relier les mots (ex: Synthese_Objets_Techniques) ? Et quelle extension convient pour un document texte de synthèse ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Vérifie bien trois choses dans ta proposition : 1) Zéro espace, 2) Zéro caractère bizarre (@, #, /, ?), 3) Un point suivi d'une vraie extension de texte (.odt, .docx ou .pdf)."
+                    }
+                ],
+                placeholder: "Écris ta proposition de nom de fichier ici pour la tester...",
+                checklist: [
+                    "Mon nom de fichier ne contient AUCUN espace (j'ai utilisé des tirets _ ou -).",
+                    "Le nom décrit clairement le sujet (synthèse + objets techniques).",
+                    "Il se termine par un point et une extension valide (.odt, .docx ou .pdf)."
+                ]
+            },
+            {
+                id: "q11",
+                number: "Question 11",
+                typeBadge: "Mise en pratique",
+                level: 3,
+                levelName: "Niveau 3 : Application",
+                levelColor: "amber",
+                statement: "Pour un travail de groupe sur l'ENT, vous partagez un document avec un camarade qui doit uniquement le relire sans risquer de l'effacer. Quels droits devez-vous lui attribuer ?",
+                whatItAsks: "Dans cette situation précise (relecture uniquement, zéro risque de suppression), tu dois nommer l'option de partage exacte à cocher sur l'ENT.",
+                keywords: ["Permission de consultation", "Protection contre l'effacement", "Paramètres de partage ENT"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Regarde l'illustration géante juste en dessous de la question sur la page 4 : « TRAVAIL DE GROUPE SUR L'ENT : CHOISIR LES BONS DROITS ! »."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Entre « Lecture seule », « Lecture et écriture » et « Propriétaire », quelle option permet à Léo de relire le document tout en gardant le fichier verrouillé contre toute modification ou suppression ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Ne choisis surtout pas « Lecture et écriture » ni « Propriétaire », car ces deux droits autorisent le camarade à effacer le contenu du fichier !"
+                    }
+                ],
+                placeholder: "Indique le nom exact du droit à attribuer et explique pourquoi...",
+                checklist: [
+                    "J'ai nommé le droit exact affiché sur la capture d'écran de l'ENT (page 4).",
+                    "J'ai vérifié que ce droit empêche toute modification ou suppression."
+                ]
+            },
+            {
+                id: "q12",
+                number: "Question 12",
+                typeBadge: "Compléter un schéma",
+                level: 3,
+                levelName: "Niveau 3 : Application",
+                levelColor: "amber",
+                statement: "Complétez l'arborescence logique suivante pour ranger un document de Technologie avec les mots suivants : Technologie, SEQUENCE_1 :\nRacine → Documents → [ ... ] → [ ... ] → Fichier_final.odt",
+                whatItAsks: "Tu dois placer les deux dossiers dans le bon ordre logique, du dossier le plus général (la matière) vers le dossier le plus précis (le chapitre).",
+                keywords: ["Du général au particulier", "Matière scolaire", "Chapitre / Séquence"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Observe le sens des flèches dans l'énoncé de la Question 12 (page 4) : on part de la Racine (tout le disque) pour aller jusqu'au fichier final."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Est-ce que la matière « Technologie » est rangée à l'intérieur de la « SEQUENCE_1 », ou est-ce que la « SEQUENCE_1 » est un chapitre rangé à l'intérieur du dossier « Technologie » ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Respecte l'orthographe exacte des deux mots donnés dans la consigne (avec la majuscule et le tiret bas de SEQUENCE_1)."
+                    }
+                ],
+                placeholder: "Recopie et complète la chaîne :\nRacine → Documents → ... → ... → Fichier_final.odt",
+                checklist: [
+                    "Le dossier le plus large (la matière) est placé avant le sous-dossier (le chapitre).",
+                    "J'ai bien utilisé les deux mots demandés : Technologie et SEQUENCE_1."
+                ]
+            },
+            {
+                id: "q13",
+                number: "Question 13",
+                typeBadge: "Choix + Justification",
+                level: 3,
+                levelName: "Niveau 3 : Application",
+                levelColor: "amber",
+                statement: "Appliquez une règle de cybersécurité : parmi ces mots de passe, lequel est le plus robuste pour protéger votre compte ENT ? Justifiez brièvement.\nChoix : a) 123456  -  b) Thomas5ème  -  c) T#8k!p9Z$wQ",
+                whatItAsks: "Tu dois choisir le mot de passe le plus difficile à pirater parmi les trois, puis donner les critères techniques qui prouvent sa solidité.",
+                keywords: ["Longueur (nombre de caractères)", "Majuscules et minuscules", "Chiffres", "Caractères spéciaux (#, !, $)", "Pas d'infos personnelles"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Compare les trois propositions de l'énoncé en observant le type de caractères utilisés dans chacune."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Pourquoi « 123456 » est-il deviné en moins d'une seconde par un robot ? Et pourquoi « Thomas5ème » est-il risqué si un camarade connaît ton prénom et ta classe ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "La consigne demande « Justifiez brièvement ». Ne te contente pas d'écrire la lettre c) : cite au moins 3 éléments qui composent ce mot de passe (longueur, majuscules/minuscules, chiffres, symboles spéciaux)."
+                    }
+                ],
+                placeholder: "Choix retenu : ...\nJustification : Ce mot de passe est le plus robuste car il contient...",
+                checklist: [
+                    "J'ai indiqué la lettre du mot de passe le plus solide.",
+                    "J'ai justifié en citant la longueur et le mélange de 4 types de caractères (majuscules, minuscules, chiffres, caractères spéciaux)."
+                ]
+            },
+            {
+                id: "q14",
+                number: "Question 14",
+                typeBadge: "Règle juridique",
+                level: 3,
+                levelName: "Niveau 3 : Application",
+                levelColor: "amber",
+                statement: "Vous trouvez une image sur Internet pour illustrer votre travail. Quelle règle de propriété intellectuelle devez-vous appliquer avant de l'insérer ?",
+                whatItAsks: "Tu dois expliquer les vérifications obligatoires à faire avant d'utiliser une image trouvée sur le web, afin de respecter le droit d'auteur.",
+                keywords: ["Droit d'auteur", "Vérifier la licence", "Autorisation / Accord", "Citer la source"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Lis l'affiche illustrée juste sous la question sur la page 5 : « UTILISER UNE IMAGE D'INTERNET POUR MON EXPOSÉ : QUELLE RÈGLE ? »."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Une image trouvée sur Google Images est-elle gratuite et libre par défaut ? Que faut-il vérifier (ou demander) et que faut-il écrire sous l'image dans ton exposé ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Faire un simple « copier-coller » sans vérifier si l'image est libre de droits (licence Creative Commons, par exemple) ni citer son auteur est interdit."
+                    }
+                ],
+                placeholder: "Avant d'insérer l'image, je dois...",
+                checklist: [
+                    "J'ai mentionné qu'il faut vérifier la licence / demander l'autorisation de l'auteur.",
+                    "J'ai pensé à indiquer qu'il faut citer la source / le nom de l'auteur."
+                ]
+            },
+
+            // --- NIVEAU 4 : ANALYSE ---
+            {
+                id: "q15",
+                number: "Question 15",
+                typeBadge: "Analyse d'incident",
+                level: 4,
+                levelName: "Niveau 4 : Analyse",
+                levelColor: "rose",
+                statement: "Analyse d'un dysfonctionnement : Thomas s'aperçoit que tous les fichiers du dossier partagé ont disparu, et un message demande une rançon pour les récupérer (attaque de type ransomware). Analysez la situation : quelle faille de sécurité ou mauvaise manipulation a pu rendre cela possible sur le système d'information ?",
+                whatItAsks: "Tu dois mener l'enquête comme un technicien informatique : quelles imprudences humaines ou failles de configuration des droits ont permis au virus (rançongiciel) de bloquer tout le dossier ?",
+                keywords: ["Droits d'écriture trop larges", "Pièce jointe / lien piégé", "Mot de passe faible ou partagé", "Absence de sauvegarde"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Relis les étapes 2 et 3 de l'histoire de Thomas sur la page 1 (« Tentative d'accès non autorisé », « Leçon : ne jamais utiliser le réseau sans sauvegarde... avec droits d'accès limités »)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Pose-toi deux questions : 1) Comment le programme malveillant est-il entré sur le compte d'un élève (clic sur un lien piégé, clé USB infectée, mot de passe deviné) ? 2) Pourquoi a-t-il pu chiffrer/supprimer TOUS les fichiers du groupe (quels droits avaient les membres sur le dossier) ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Ne dis pas juste « c'est un pirate ». Explique le mécanisme : un virus exécuté par erreur + des droits d'écriture/modification ouverts à tout le monde sans sauvegarde de secours."
+                    }
+                ],
+                placeholder: "Liste au moins 2 causes possibles à cet incident :\n1. ...\n2. ...",
+                checklist: [
+                    "J'ai évoqué une erreur humaine (clic sur un fichier/lien suspect, clé USB infectée ou mot de passe compromis).",
+                    "J'ai évoqué une faille dans la gestion des droits (trop de personnes avaient le droit d'écriture/modification sur le dossier)."
+                ]
+            },
+            {
+                id: "q16",
+                number: "Question 16",
+                typeBadge: "Argumentation technique",
+                level: 4,
+                levelName: "Niveau 4 : Analyse",
+                levelColor: "rose",
+                statement: "Justification d'un choix technique de partage : Pour un projet de classe, vaut-il mieux stocker les documents sur une messagerie instantanée privée (type application smartphone) ou sur l'Espace Numérique de Travail (ENT) du collège ? Justifiez votre choix en argumentant sur la sécurité des données et les droits d'accès.",
+                whatItAsks: "Tu dois trancher entre les deux outils, puis construire une réponse structurée avec deux arguments obligatoires : l'un sur la sécurité/confidentialité des données, l'autre sur le contrôle des droits d'accès.",
+                keywords: ["Choix de l'ENT", "Serveurs sécurisés / RGPD", "Contrôle des droits d'accès", "Pas d'intrusion extérieure"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Compare les deux colonnes de l'infographie en bas de la page 6 : « BON CHOIX : ENT » contre « MAUVAIS CHOIX : Messagerie Instantanée Privée »."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "Sur une messagerie de smartphone, peut-on régler finement qui a le droit de « lecture seule » ou d'« écriture » sur un devoir ? Et qui gère les serveurs de l'ENT par rapport à une application commerciale privée ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Vérifie la consigne : elle exige que tu argumentes sur DEUX points précis (« sécurité des données » ET « droits d'accès »). Si tu n'en mets qu'un, ta réponse est incomplète."
+                    }
+                ],
+                placeholder: "Il vaut mieux utiliser l'ENT du collège pour deux raisons :\n1. Sécurité des données : ...\n2. Droits d'accès : ...",
+                checklist: [
+                    "J'ai clairement choisi l'ENT du collège.",
+                    "J'ai développé un argument sur la sécurité / protection des données (RGPD, serveurs de l'Éducation Nationale).",
+                    "J'ai développé un argument sur la gestion fine des droits d'accès (lecture/écriture, pas d'inconnus)."
+                ]
+            },
+            {
+                id: "q17",
+                number: "Question 17",
+                typeBadge: "Évaluation des risques",
+                level: 4,
+                levelName: "Niveau 4 : Analyse",
+                levelColor: "rose",
+                statement: "Évaluation des risques liés aux données personnelles : Un élève publie sur un réseau social public une photo de classe avec les noms et prénoms de ses camarades sans leur accord. Identifiez les dérives juridiques et éthiques (cyberviolence, usurpation, atteinte à la vie privée) liées à cette action.",
+                whatItAsks: "Tu dois expliquer pourquoi publier la photo et l'identité d'autres personnes sans autorisation est à la fois illégal (dérives juridiques) et dangereux pour les camarades (dérives éthiques).",
+                keywords: ["Droit à l'image", "Atteinte à la vie privée", "Usurpation d'identité", "Cyberviolence / Cyberharcèlement"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Relis la bulle « Le droit à l'image s'applique aussi aux personnes sur la photo » sur la page 5, ainsi que les mots-clés donnés entre parenthèses dans la Question 17 (page 7)."
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion",
+                        text: "1) Sur le plan de la loi (juridique) : a-t-on le droit de diffuser le visage et le nom d'un mineur sans l'accord de ses parents ? 2) Sur le plan des risques (éthique) : que peuvent faire des personnes malveillantes avec une photo + un nom + un prénom sur un profil public ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Pense à expliquer chacun des termes proposés dans la consigne : atteinte à la vie privée / droit à l'image, risque d'usurpation d'identité (créer un faux compte avec leur photo et leur nom), et risque de moqueries ou cyberviolence."
+                    }
+                ],
+                placeholder: "• Sur le plan juridique (la loi) : ...\n• Sur le plan des risques pour les élèves : ...",
+                checklist: [
+                    "J'ai cité le non-respect du droit à l'image et l'atteinte à la vie privée.",
+                    "J'ai expliqué les risques pour les camarades (usurpation d'identité, moqueries/cyberviolence)."
+                ]
+            },
+
+            // --- SECTION 3 : SYNTHÈSE ---
+            {
+                id: "synthese",
+                number: "3. Synthèse",
+                typeBadge: "Texte à trous (Bilan)",
+                level: 5,
+                levelName: "3. Synthèse des apprentissages",
+                levelColor: "purple",
+                statement: "Complétez le bilan de la séance (4 mots manquants) :\n1. Pour qu'un ordinateur sache quel logiciel utiliser pour ouvrir un fichier, il s'appuie sur son [ Mot 1 ].\n2. Le partage sécurisé de documents au collège repose sur l'attribution de [ Mot 2 ] (lecture ou écriture) et sur l'utilisation du serveur de l'[ Mot 3 ].\n3. La cybersécurité et le respect de la [ Mot 4 ] sont indispensables pour protéger nos données et éviter les dérives en ligne.",
+                whatItAsks: "Tu dois retrouver les 4 notions-clés de toute la séance pour compléter les phrases de synthèse de ton cours.",
+                keywords: ["Mot 1 : format/fin de fichier", "Mot 2 : permissions", "Mot 3 : outil du collège", "Mot 4 : droit d'auteur"],
+                hints: [
+                    {
+                        title: "Indice 1 : Où regarder dans la fiche ?",
+                        text: "Relis la ligne « Compétence visée » tout en haut de la page 1 : presque tous les mots importants du bilan s'y trouvent déjà !"
+                    },
+                    {
+                        title: "Indice 2 : Question de réflexion par trou",
+                        text: "• Trou 1 : Comment s'appellent les lettres après le point (ex: .odt) ?\n• Trou 2 : Comment appelle-t-on les permissions (lecture ou écriture) ?\n• Trou 3 : Quel est le sigle en 3 lettres de l'espace numérique du collège ?\n• Trou 4 : Quelle règle protège les créations et images des auteurs ?"
+                    },
+                    {
+                        title: "Indice 3 : Piège à éviter",
+                        text: "Vérifie bien l'accord au singulier ou au pluriel selon le petit mot placé juste avant le trou (« son ... », « attribution de ... », « de l'... », « de la ... »)."
+                    }
+                ],
+                placeholder: "Teste tes 4 mots au brouillon :\n1. ...\n2. ...\n3. ...\n4. ...",
+                checklist: [
+                    "J'ai trouvé un mot logique et grammaticalement accordé pour chacun des 4 trous.",
+                    "J'ai relu les 3 phrases complètes à voix basse pour vérifier qu'elles ont du sens."
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // CONTENU DE LA BOÎTE À OUTILS / MÉMO VISUEL
+        // =========================================================================
+        const MEMO_TABS_DATA = {
+            ext: `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-brand-900 text-base mb-1">Anatomie d'un nom de fichier informatique</h3>
+                        <p class="text-xs sm:text-sm text-brand-800">Un fichier est toujours composé de deux parties séparées par un <strong>point</strong>.</p>
+                    </div>
+                    <!-- Schéma visuel interactif d'un fichier -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 text-center shadow-inner">
+                        <div class="inline-flex items-center justify-center flex-wrap gap-1 font-mono text-xl sm:text-3xl font-bold tracking-tight">
+                            <span class="px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400 text-sky-300">Synthese_Techno</span>
+                            <span class="text-amber-400 text-4xl">.</span>
+                            <span class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300">odt</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-left text-xs sm:text-sm">
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-sky-500/30">
+                                <span class="font-bold text-sky-300 block mb-1">1. Le nom du fichier</span>
+                                <p class="text-slate-300">Choisis un nom clair, <strong>sans espace</strong> (remplace l'espace par <code class="text-amber-300">_</code> ou <code class="text-amber-300">-</code>) et sans caractères spéciaux (<code class="text-rose-400">@ # & ?</code>).</p>
+                            </div>
+                            <div class="bg-slate-800/80 p-3.5 rounded-xl border border-emerald-500/30">
+                                <span class="font-bold text-emerald-300 block mb-1">2. L'extension (après le point)</span>
+                                <p class="text-slate-300">Indique à l'ordinateur le <strong>format</strong> des données et quel <strong>logiciel</strong> doit l'ouvrir. Ne jamais la modifier à la main !</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span class="font-mono font-bold text-emerald-800 text-sm block mb-1">.odt / .docx / .pdf</span>
+                            <p class="text-emerald-900">Famille <strong>Texte / Document</strong> (LibreOffice Writer, Word, lecteur PDF).</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+                            <span class="font-mono font-bold text-purple-800 text-sm block mb-1">.png / .jpg / .jpeg</span>
+                            <p class="text-purple-900">Famille <strong>Image / Photo</strong> (visionneuse d'images, retouche).</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <span class="font-mono font-bold text-amber-800 text-sm block mb-1">.mp3 (son) / .mp4 (vidéo)</span>
+                            <p class="text-amber-900">Famille <strong>Multimédia</strong> (lecteurs audio ou vidéo comme VLC).</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            rights: `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-amber-900 text-base mb-1">La métaphore des 3 clés sur un fichier</h3>
+                        <p class="text-xs sm:text-sm text-amber-800">Sur un réseau ou sur l'ENT, le propriétaire d'un fichier distribue différentes « clés » à ses camarades pour protéger son travail.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center mb-3 font-bold">1</div>
+                                <h4 class="font-extrabold text-emerald-950 text-base mb-1">Lecture (Read)</h4>
+                                <p class="text-xs text-emerald-800 mb-3">La clé « Vitrine »</p>
+                                <ul class="text-xs text-slate-700 space-y-1.5">
+                                    <li>✅ Ouvrir et lire le fichier</li>
+                                    <li>✅ Copier le contenu</li>
+                                    <li>❌ <strong>Impossible</strong> de modifier</li>
+                                    <li>❌ <strong>Impossible</strong> d'effacer</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-emerald-200 text-[11px] font-semibold text-emerald-800">
+                                Idéal pour : faire relire un devoir sans risque !
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/50 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-3 font-bold">2</div>
+                                <h4 class="font-extrabold text-amber-950 text-base mb-1">Écriture (Write)</h4>
+                                <p class="text-xs text-amber-800 mb-3">La clé « Crayon & Gomme »</p>
+                                <ul class="text-xs text-slate-700 space-y-1.5">
+                                    <li>✅ Inclut le droit de lecture</li>
+                                    <li>✅ Modifier le contenu</li>
+                                    <li>✅ Enregistrer / ajouter</li>
+                                    <li>⚠️ Peut aussi effacer !</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-amber-200 text-[11px] font-semibold text-amber-800">
+                                Idéal pour : rédiger un document à plusieurs.
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-4 flex flex-col justify-between">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center mb-3 font-bold">3</div>
+                                <h4 class="font-extrabold text-rose-950 text-base mb-1">Exécution (Execute)</h4>
+                                <p class="text-xs text-rose-800 mb-3">La clé « Démarrage »</p>
+                                <ul class="text-xs text-slate-700 space-y-1.5">
+                                    <li>✅ Lancer un logiciel ou un jeu</li>
+                                    <li>✅ Faire fonctionner un script</li>
+                                    <li>⚠️ Attention aux fichiers <code class="bg-white px-1 rounded">.exe</code> inconnus (risque de virus)</li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-rose-200 text-[11px] font-semibold text-rose-800">
+                                Concerne surtout les programmes.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            tree: `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-sky-900 text-base mb-1">L'arborescence : le principe des boîtes gigognes</h3>
+                        <p class="text-xs sm:text-sm text-sky-800">Pour ne jamais perdre un travail, on classe les fichiers du <strong>plus général</strong> (la racine) vers le <strong>plus précis</strong> (le fichier).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 font-mono text-xs sm:text-sm space-y-2 shadow-sm">
+                        <div class="flex items-center gap-2 text-slate-800 font-bold">
+                            <span>📁 Racine (Mon Espace ENT)</span>
+                        </div>
+                        <div class="pl-6 border-l-2 border-slate-200 space-y-2">
+                            <div class="flex items-center gap-2 text-slate-700 font-semibold">
+                                <span>└── 📁 Documents</span>
+                            </div>
+                            <div class="pl-6 border-l-2 border-sky-200 space-y-2">
+                                <div class="flex items-center gap-2 text-sky-700 font-semibold">
+                                    <span>└── 📁 Matière_Scolaire (Niveau général)</span>
+                                </div>
+                                <div class="pl-6 border-l-2 border-amber-200 space-y-2">
+                                    <div class="flex items-center gap-2 text-amber-700 font-semibold">
+                                        <span>└── 📁 Chapitre_ou_Sequence (Niveau précis)</span>
+                                    </div>
+                                    <div class="pl-6">
+                                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold">
+                                            <span>📄 Mon_Travail.odt (Le fichier)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `,
+            cyber: `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-rose-900 text-base mb-1">Les 4 règles d'or de la cybersécurité au collège</h3>
+                        <p class="text-xs sm:text-sm text-rose-800">Un système d'information est solide si chaque utilisateur respecte ces réflexes.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900 mb-1">🔑 Mot de passe robuste</div>
+                            <p class="text-slate-600">Long (au moins 12 caractères), mélangeant <strong>majuscules, minuscules, chiffres et symboles spéciaux</strong> (<code class="bg-white px-1 rounded"># ! $</code>), sans prénom ni date de naissance.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900 mb-1">🤐 Identifiants strictement secrets</div>
+                            <p class="text-slate-600">Ne jamais donner ses codes ENT à un camarade. Pour travailler ensemble, on utilise la fonction <strong>Partager</strong> de l'ENT.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900 mb-1">🦠 Vigilance face aux ransomwares</div>
+                            <p class="text-slate-600">Un rançongiciel bloque et chiffre les fichiers contre une rançon. Il entre souvent via un lien piégé ou une clé USB infectée, et profite des dossiers où tout le monde a le droit d'écriture.</p>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                            <div class="font-bold text-slate-900 mb-1">🏫 ENT vs Messagerie privée</div>
+                            <p class="text-slate-600">L'ENT est hébergé sur des serveurs sécurisés de l'Éducation Nationale (respect du <strong>RGPD</strong>) et permet de régler précisément les droits d'accès.</p>
+                        </div>
+                    </div>
+                </div>
+            `,
+            ip: `
+                <div class="space-y-4 fade-in">
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-purple-900 text-base mb-1">Propriété intellectuelle & Vie privée</h3>
+                        <p class="text-xs sm:text-sm text-purple-800">Sur Internet, « accessible gratuitement » ne veut pas dire « libre de droits » !</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="p-4 rounded-2xl border border-purple-200 bg-white">
+                            <h4 class="font-bold text-purple-900 mb-2">1. Le Droit d'Auteur (Œuvres, images, musiques)</h4>
+                            <ul class="space-y-2 text-slate-700">
+                                <li>• Toute image appartient à son créateur.</li>
+                                <li>• Avant de l'utiliser, il faut <strong>vérifier sa licence</strong> (ex: Creative Commons) ou <strong>demander l'accord</strong> de l'auteur.</li>
+                                <li>• Il faut toujours <strong>citer la source</strong> et le nom de l'auteur.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-rose-200 bg-white">
+                            <h4 class="font-bold text-rose-900 mb-2">2. Le Droit à l'Image & Données personnelles</h4>
+                            <ul class="space-y-2 text-slate-700">
+                                <li>• Publier la photo ou le nom d'une personne sans son accord est une <strong>atteinte à la vie privée</strong>.</li>
+                                <li>• Cela expose les camarades à l'<strong>usurpation d'identité</strong> ou à la <strong>cyberviolence</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `
+        };
+
+        // =========================================================================
+        // ÉTAT DE L'APPLICATION & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'techno_5eme_ent_drafts_v1';
+        let currentFilter = 'all';
+        let selectedQuestionId = 'q1';
+        let userState = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {
+                console.warn("Erreur lecture localStorage", e);
+            }
+            return {
+                drafts: {},         // { q1: "texte...", ... }
+                revealedHints: {},  // { q1: 1, ... } (nombre d'indices révélés)
+                checkedItems: {}    // { q1: [true, false], ... }
+            };
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+            } catch (e) {
+                console.warn("Erreur sauvegarde localStorage", e);
+            }
+            updateProgressBar();
+        }
+
+        // =========================================================================
+        // RENDU DE L'INTERFACE
+        // =========================================================================
+        function getLevelBadgeClasses(color) {
+            const map = {
+                emerald: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                sky: "bg-sky-100 text-sky-800 border-sky-200",
+                amber: "bg-amber-100 text-amber-800 border-amber-200",
+                rose: "bg-rose-100 text-rose-800 border-rose-200",
+                purple: "bg-purple-100 text-purple-800 border-purple-200"
+            };
+            return map[color] || map.emerald;
+        }
+
+        function getDotColorClass(color) {
+            const map = {
+                emerald: "bg-emerald-500",
+                sky: "bg-sky-500",
+                amber: "bg-amber-500",
+                rose: "bg-rose-500",
+                purple: "bg-purple-600"
+            };
+            return map[color] || "bg-slate-400";
+        }
+
+        function filterLevel(lvl) {
+            currentFilter = lvl;
+            // Mise à jour style des onglets
+            document.querySelectorAll('.level-tab').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-50');
+            });
+            const activeBtn = document.getElementById(`tab-${lvl}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-50');
+                activeBtn.classList.add('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+            }
+
+            // Si la question sélectionnée n'est pas dans le filtre, sélectionner la première du filtre
+            const filtered = getFilteredQuestions();
+            if (filtered.length > 0 && !filtered.some(q => q.id === selectedQuestionId)) {
+                selectedQuestionId = filtered[0].id;
+            }
+
+            renderQuestionsList();
+            renderGuidancePanel();
+        }
+
+        function getFilteredQuestions() {
+            if (currentFilter === 'all') return QUESTIONS_DATA;
+            return QUESTIONS_DATA.filter(q => q.level === currentFilter);
+        }
+
+        function selectQuestion(id) {
+            selectedQuestionId = id;
+            renderQuestionsList();
+            renderGuidancePanel();
+            // Sur mobile, faire défiler doucement vers le panneau de guidage
+            if (window.innerWidth < 1024) {
+                document.getElementById('guidance-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function renderQuestionsList() {
+            const container = document.getElementById('questions-list-container');
+            const filtered = getFilteredQuestions();
+
+            container.innerHTML = filtered.map(q => {
+                const isSelected = q.id === selectedQuestionId;
+                const draftText = (userState.drafts[q.id] || '').trim();
+                const hasDraft = draftText.length > 0;
+
+                return `
+                    <button onclick="selectQuestion('${q.id}')"
+                        class="w-full text-left p-4 rounded-2xl border transition-all duration-150 cursor-pointer flex items-start justify-between gap-3 ${
+                            isSelected
+                                ? 'bg-white border-brand-600 ring-2 ring-brand-600/20 shadow-md'
+                                : 'bg-white/80 hover:bg-white border-slate-200 hover:border-slate-300 shadow-sm'
+                        }">
+                        <div class="space-y-1.5 flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-lg border ${getLevelBadgeClasses(q.levelColor)}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${getDotColorClass(q.levelColor)}"></span>
+                                    ${q.number}
+                                </span>
+                                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                                    ${q.typeBadge}
+                                </span>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-800 line-clamp-2 leading-snug">
+                                ${q.statement.replace(/\n/g, ' ')}
+                            </p>
+                        </div>
+                        <div class="shrink-0 flex flex-col items-end gap-1.5">
+                            ${hasDraft
+                                ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full" title="Brouillon commencé">
+                                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> Brouillon
+                                   </span>`
+                                : `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-full">
+                                     À faire
+                                   </span>`
+                            }
+                            <i data-lucide="chevron-right" class="w-4 h-4 ${isSelected ? 'text-brand-600 translate-x-0.5' : 'text-slate-400'} transition-transform"></i>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderGuidancePanel() {
+            const panel = document.getElementById('guidance-panel');
+            const q = QUESTIONS_DATA.find(item => item.id === selectedQuestionId) || QUESTIONS_DATA[0];
+            const currentIndex = QUESTIONS_DATA.findIndex(item => item.id === q.id);
+            const prevQ = currentIndex > 0 ? QUESTIONS_DATA[currentIndex - 1] : null;
+            const nextQ = currentIndex < QUESTIONS_DATA.length - 1 ? QUESTIONS_DATA[currentIndex + 1] : null;
+
+            const revealedCount = userState.revealedHints[q.id] || 0;
+            const draftValue = userState.drafts[q.id] || '';
+            const checks = userState.checkedItems[q.id] || [];
+
+            panel.innerHTML = `
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden fade-in">
+                    
+                    <!-- En-tête de la carte de guidage -->
+                    <div class="p-5 sm:p-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+                        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white border border-white/20">
+                                <span class="w-2 h-2 rounded-full ${getDotColorClass(q.levelColor)}"></span>
+                                ${q.levelName}
+                            </span>
+                            <span class="text-xs font-semibold text-slate-300 bg-slate-700/70 px-2.5 py-1 rounded-lg">
+                                ${q.number} • ${q.typeBadge}
+                            </span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold leading-relaxed whitespace-pre-line text-white">
+                            ${q.statement}
+                        </h2>
+                        ${q.options ? `
+                            <div class="mt-4 bg-white/10 border border-white/15 rounded-2xl p-3.5 space-y-1.5">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Propositions de la fiche :</div>
+                                ${q.options.map(opt => `<div class="text-xs sm:text-sm text-slate-100 font-medium">${opt}</div>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-6">
+                        
+                        <!-- 1. CE QUE LA QUESTION TE DEMANDE VRAIMENT -->
+                        <div class="bg-brand-50/80 border border-brand-200 rounded-2xl p-4">
+                            <div class="flex items-center gap-2 text-brand-900 font-bold text-sm mb-1.5">
+                                <i data-lucide="target" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                                <span>Ce que la question te demande vraiment</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-brand-950 leading-relaxed mb-3">
+                                ${q.whatItAsks}
+                            </p>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-bold text-brand-700 uppercase mr-1">Mots-clés :</span>
+                                ${q.keywords.map(kw => `<span class="text-xs font-semibold bg-white text-brand-800 border border-brand-200 px-2.5 py-0.5 rounded-lg">${kw}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- 2. INDICES PROGRESSIFS (RÉVÉLÉS UN PAR UN) -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                    <span>Indices progressifs (coup de pouce)</span>
+                                </h3>
+                                <span class="text-xs font-medium text-slate-500">${revealedCount} / 3 débloqués</span>
+                            </div>
+
+                            <div class="space-y-2.5">
+                                ${q.hints.map((hint, idx) => {
+                                    const step = idx + 1;
+                                    const isUnlocked = revealedCount >= step;
+                                    const canUnlock = revealedCount === idx;
+
+                                    if (isUnlocked) {
+                                        return `
+                                            <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 fade-in">
+                                                <div class="text-xs font-bold text-amber-900 mb-1 flex items-center gap-1.5">
+                                                    <i data-lucide="unlock" class="w-3.5 h-3.5 text-amber-600"></i>
+                                                    ${hint.title}
+                                                </div>
+                                                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${hint.text}</p>
+                                            </div>
+                                        `;
+                                    } else {
+                                        return `
+                                            <button onclick="unlockHint('${q.id}', ${step})" ${!canUnlock ? 'disabled' : ''}
+                                                class="w-full p-3 rounded-2xl border text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition ${
+                                                    canUnlock
+                                                        ? 'bg-slate-50 hover:bg-amber-50 border-slate-200 hover:border-amber-300 text-slate-800 cursor-pointer'
+                                                        : 'bg-slate-50/50 border-slate-100 text-slate-400 cursor-not-allowed'
+                                                }">
+                                                <span class="flex items-center gap-2">
+                                                    <i data-lucide="lock" class="w-4 h-4 ${canUnlock ? 'text-amber-500' : 'text-slate-300'}"></i>
+                                                    <span>Débloquer l'${hint.title}</span>
+                                                </span>
+                                                <span class="text-[11px] px-2 py-0.5 rounded-md ${canUnlock ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-400'}">
+                                                    ${canUnlock ? 'Cliquer ici' : `Débloque l'indice ${idx} d'abord`}
+                                                </span>
+                                            </button>
+                                        `;
+                                    }
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- 3. CARNET DE BROUILLON INTERACTIF + CHECKLIST -->
+                        <div class="border-t border-slate-200 pt-5 space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <label for="draft-textarea" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>Mon carnet de brouillon (sauvegarde automatique)</span>
+                                </label>
+                                <span id="save-indicator" class="text-[11px] font-medium text-emerald-600 flex items-center gap-1">
+                                    <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Enregistré sur cet appareil
+                                </span>
+                            </div>
+
+                            <textarea id="draft-textarea" rows="4"
+                                oninput="handleDraftInput('${q.id}', this.value)"
+                                placeholder="${q.placeholder}"
+                                class="w-full rounded-2xl border border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 p-3.5 text-sm text-slate-800 placeholder:text-slate-400 transition outline-none resize-y">${draftValue}</textarea>
+
+                            <!-- Checklist d'auto-évaluation -->
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2">
+                                <div class="text-xs font-bold text-slate-700 uppercase tracking-wide flex items-center gap-1.5">
+                                    <i data-lucide="list-checks" class="w-4 h-4 text-brand-600"></i>
+                                    <span>Auto-vérification avant de recopier sur ta fiche :</span>
+                                </div>
+                                <div class="space-y-1.5">
+                                    ${q.checklist.map((item, cIdx) => {
+                                        const isChecked = !!checks[cIdx];
+                                        return `
+                                            <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer select-none p-1 rounded-lg hover:bg-white transition">
+                                                <input type="checkbox" ${isChecked ? 'checked' : ''}
+                                                    onchange="toggleChecklistItem('${q.id}', ${cIdx}, this.checked)"
+                                                    class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer">
+                                                <span class="${isChecked ? 'line-through text-slate-400' : ''}">${item}</span>
+                                            </label>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NAVIGATION PRÉCÉDENTE / SUIVANTE -->
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <button onclick="${prevQ ? `navigateToQuestion('${prevQ.id}')` : ''}" ${!prevQ ? 'disabled' : ''}
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+                                    prevQ
+                                        ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 cursor-pointer'
+                                        : 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed'
+                                }">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>${prevQ ? prevQ.number : 'Début'}</span>
+                            </button>
+
+                            <button onclick="${nextQ ? `navigateToQuestion('${nextQ.id}')` : ''}" ${!nextQ ? 'disabled' : ''}
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                                    nextQ
+                                        ? 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm cursor-pointer'
+                                        : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                }">
+                                <span>${nextQ ? `Passer à : ${nextQ.number}` : 'Fiche terminée !'}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // INTERACTIONS UTILISATEUR
+        // =========================================================================
+        function unlockHint(questionId, stepNumber) {
+            const current = userState.revealedHints[questionId] || 0;
+            if (stepNumber === current + 1) {
+                userState.revealedHints[questionId] = stepNumber;
+                saveState();
+                renderGuidancePanel();
+            }
+        }
+
+        function handleDraftInput(questionId, text) {
+            userState.drafts[questionId] = text;
+            saveState();
+            // Mettre à jour uniquement le badge de la liste sans perdre le focus du textarea
+            renderQuestionsList();
+        }
+
+        function toggleChecklistItem(questionId, index, checked) {
+            if (!userState.checkedItems[questionId]) {
+                userState.checkedItems[questionId] = [];
+            }
+            userState.checkedItems[questionId][index] = checked;
+            saveState();
+            renderGuidancePanel();
+        }
+
+        function navigateToQuestion(targetId) {
+            const targetQ = QUESTIONS_DATA.find(q => q.id === targetId);
+            if (!targetQ) return;
+            // Si le filtre actuel masque la question suivante, repasser sur "all"
+            if (currentFilter !== 'all' && targetQ.level !== currentFilter) {
+                currentFilter = 'all';
+                document.querySelectorAll('.level-tab').forEach(btn => {
+                    btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-50');
+                });
+                const allBtn = document.getElementById('tab-all');
+                if (allBtn) {
+                    allBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:bg-slate-50');
+                    allBtn.classList.add('bg-brand-600', 'text-white', 'border-brand-600', 'shadow-sm');
+                }
+            }
+            selectQuestion(targetId);
+        }
+
+        function updateProgressBar() {
+            const total = QUESTIONS_DATA.length;
+            const completed = QUESTIONS_DATA.filter(q => (userState.drafts[q.id] || '').trim().length > 0).length;
+            const pct = Math.round((completed / total) * 100);
+
+            document.getElementById('progress-count').textContent = completed;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // GESTION DES MODALES (MÉMO VISUEL, HISTOIRE, CONFIRMATION RESET)
+        // =========================================================================
+        function openToolboxModal() {
+            document.getElementById('toolbox-modal').classList.remove('hidden');
+            switchMemoTab('ext');
+            lucide.createIcons();
+        }
+
+        function closeToolboxModal() {
+            document.getElementById('toolbox-modal').classList.add('hidden');
+        }
+
+        function switchMemoTab(tabKey) {
+            document.querySelectorAll('.memo-tab-btn').forEach(btn => {
+                btn.classList.remove('border-brand-600', 'text-brand-700', 'bg-white');
+                btn.classList.add('border-transparent', 'text-slate-600');
+            });
+            const activeTab = document.getElementById(`memo-btn-${tabKey}`);
+            if (activeTab) {
+                activeTab.classList.remove('border-transparent', 'text-slate-600');
+                activeTab.classList.add('border-brand-600', 'text-brand-700', 'bg-white');
+            }
+            document.getElementById('memo-content-area').innerHTML = MEMO_TABS_DATA[tabKey] || '';
+        }
+
+        function openStoryModal() {
+            document.getElementById('story-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeStoryModal() {
+            document.getElementById('story-modal').classList.add('hidden');
+        }
+
+        function confirmResetDrafts() {
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function executeResetDrafts() {
+            userState = { drafts: {}, revealedHints: {}, checkedItems: {} };
+            saveState();
+            closeConfirmModal();
+            renderQuestionsList();
+            renderGuidancePanel();
+        }
+
+        // Fermer les modales en cliquant sur l'arrière-plan sombre
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'toolbox-modal') closeToolboxModal();
+            if (e.target.id === 'story-modal') closeStoryModal();
+            if (e.target.id === 'confirm-modal') closeConfirmModal();
+        });
+
+        // Initialisation au chargement de la page
+        window.addEventListener('DOMContentLoaded', () => {
+            filterLevel('all');
+            updateProgressBar();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
